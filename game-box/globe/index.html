@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1220" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Game Box" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="description" content="Learn where every country is with a spinning globe, hot-and-cold guessing and spaced repetition." />
+    <title>Globe Trainer · Game Box</title>
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="home-link brand" data-home href="/" aria-label="Back to all games">
+        <span class="chev" aria-hidden="true">‹</span>
+        <span class="logo" aria-hidden="true">🌍</span>
+        <span>Globe Trainer</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Game modes">
+        <button role="tab" data-mode="hunt" aria-selected="true">Daily Hunt</button>
+        <button role="tab" data-mode="locate">Finder</button>
+        <button role="tab" data-mode="name">Name</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="stats-btn" aria-label="Stats" title="Stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+        </button>
+        <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="globe-wrap" aria-label="Globe">
+        <canvas id="globe"></canvas>
+        <div class="loading" id="loading">Loading the world…</div>
+      </section>
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </main>
+
+    <dialog id="settings">
+      <form method="dialog" class="settings-form">
+        <h2>Settings</h2>
+        <label>Countries to practise
+          <select name="region"></select>
+        </label>
+        <label class="check"><input type="checkbox" name="territories" /> Include territories and dependencies (Greenland, Puerto Rico…)</label>
+        <label class="check"><input type="checkbox" name="borders" /> Show country borders on the globe</label>
+        <label class="check"><input type="checkbox" name="tinyDots" /> Finder: mark very small countries (Monaco, Malta…) so you can tap them</label>
+        <label class="check"><input type="checkbox" name="labels" /> Label countries on the globe</label>
+        <label class="check"><input type="checkbox" name="choices" /> Name mode: multiple choice (easier)</label>
+        <label>Distance units
+          <select name="units"><option value="km">Kilometres</option><option value="mi">Miles</option></select>
+        </label>
+        <p class="muted small">The region filter applies to Finder and Name. The Daily Hunt always uses the whole world.</p>
+        <div class="danger-zone">
+          <div>
+            <strong>Reset history</strong>
+            <p class="muted small">Clears your scores, streaks, quiz results and learning progress on this device and starts you over as a new player. Display settings are kept.</p>
+          </div>
+          <button type="button" class="btn danger" id="reset-history">Reset history</button>
+        </div>
+        <div class="row end">
+          <button value="close" class="btn primary">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="stats">
+      <div class="dialog-body">
+        <div class="row between">
+          <h2 style="margin:0">Your stats</h2>
+          <button class="icon-btn" data-close aria-label="Close">✕</button>
+        </div>
+        <div id="stats-content"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/games/globe/main.js"></script>
+  </body>
+</html>

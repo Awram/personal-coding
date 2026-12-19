@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="o" cx="38%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#2f6098"/>
+      <stop offset="1" stop-color="#10223b"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0a1220"/>
+  <!-- globe tile -->
+  <rect x="64" y="64" width="180" height="180" rx="34" fill="#16233a"/>
+  <circle cx="154" cy="154" r="66" fill="url(#o)" stroke="#a0c8ff" stroke-opacity="0.5" stroke-width="4"/>
+  <ellipse cx="154" cy="154" rx="28" ry="66" fill="none" stroke="#a0c8ff" stroke-opacity="0.3" stroke-width="4"/>
+  <path d="M128 124c14-8 32-6 40 4 6 8 0 18-8 20-10 3-10 14-4 22 6 10-4 20-16 18-14-2-18-14-24-24-8-12-2-34 12-40z" fill="#ffc94a"/>
+  <!-- crossword tile -->
+  <rect x="268" y="64" width="180" height="180" rx="34" fill="#16233a"/>
+  <g transform="translate(298 94)">
+    <rect width="120" height="120" fill="#0b0f17"/>
+    <g fill="#f4f1ea">
+      <rect x="3" y="3" width="36" height="36"/><rect x="42" y="3" width="36" height="36"/><rect x="81" y="3" width="36" height="36" fill="#0b0f17"/>
+      <rect x="3" y="42" width="36" height="36"/><rect x="42" y="42" width="36" height="36" fill="#ffc94a"/><rect x="81" y="42" width="36" height="36"/>
+      <rect x="3" y="81" width="36" height="36" fill="#0b0f17"/><rect x="42" y="81" width="36" height="36"/><rect x="81" y="81" width="36" height="36"/>
+    </g>
+  </g>
+  <!-- empty slots for games to come -->
+  <rect x="64" y="268" width="180" height="180" rx="34" fill="#16233a"/>
+  <rect x="268" y="268" width="180" height="180" rx="34" fill="#16233a"/>
+  <path d="M154 326v64M122 358h64M358 326v64M326 358h64" stroke="#2a3d5e" stroke-width="14" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+.home { max-width: 640px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 16px 32px; }
+.home-head h1 { margin: 8px 0 2px; font-size: 30px; }
+.home-head p { margin: 0 0 20px; }
+.tiles { display: flex; flex-direction: column; gap: 12px; }
+.tile {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.tile:hover, .tile:active { background: var(--card-2); }
+.tile-icon { font-size: 40px; text-align: center; }
+.tile-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tile-name { font-size: 19px; font-weight: 700; }
+.tile-blurb { color: var(--muted); font-size: 14px; }
+.tile-status { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+.tile.done .tile-status { color: var(--good); }
+.tile-chev { font-size: 26px; color: var(--muted); }
